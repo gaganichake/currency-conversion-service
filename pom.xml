@@ -35,14 +35,15 @@
 			<artifactId>spring-cloud-starter-sleuth</artifactId>
 		</dependency>
 		<dependency>
-			<!-- Sends trace spans to Zipkin. Kubernetes uses the HTTP sender (SPRING_ZIPKIN_SENDER_TYPE=web). -->
+			<!-- Sends trace spans to Zipkin, through RabbitMQ or over HTTP (SPRING_ZIPKIN_SENDER_TYPE). -->
 			<groupId>org.springframework.cloud</groupId>
 			<artifactId>spring-cloud-sleuth-zipkin</artifactId>
 		</dependency>
-<!--		<dependency>-->
-<!--			<groupId>org.springframework.amqp</groupId>-->
-<!--			<artifactId>spring-rabbit</artifactId>-->
-<!--		</dependency>-->
+		<dependency>
+			<!-- Lets Sleuth send spans through RabbitMQ (SPRING_ZIPKIN_SENDER_TYPE=rabbit). Optional: with the 'web' sender it is unused. -->
+			<groupId>org.springframework.amqp</groupId>
+			<artifactId>spring-rabbit</artifactId>
+		</dependency>
 <!--		<dependency>-->
 <!--			<groupId>org.springframework.cloud</groupId>-->
 <!--			<artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>-->
