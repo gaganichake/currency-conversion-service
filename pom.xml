@@ -34,10 +34,11 @@
 			<groupId>org.springframework.cloud</groupId>
 			<artifactId>spring-cloud-starter-sleuth</artifactId>
 		</dependency>
-<!--		<dependency>-->
-<!--			<groupId>org.springframework.cloud</groupId>-->
-<!--			<artifactId>spring-cloud-sleuth-zipkin</artifactId>-->
-<!--		</dependency>-->
+		<dependency>
+			<!-- Sends trace spans to Zipkin. Kubernetes uses the HTTP sender (SPRING_ZIPKIN_SENDER_TYPE=web). -->
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-sleuth-zipkin</artifactId>
+		</dependency>
 <!--		<dependency>-->
 <!--			<groupId>org.springframework.amqp</groupId>-->
 <!--			<artifactId>spring-rabbit</artifactId>-->

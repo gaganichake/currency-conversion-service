@@ -21,6 +21,9 @@ public class CurrencyCoversionController {
     @Autowired
     CurrencyExchangeProxy proxy;
 
+    @Autowired
+    RestTemplate restTemplate; // Spring bean, so Sleuth adds trace headers (see RestTemplateConfiguration)
+
     // Same setting the Feign proxy uses. Kubernetes sets CURRENCY_EXCHANGE_URI=http://currency-exchange (ConfigMap).
     @Value("${CURRENCY_EXCHANGE_URI:http://localhost}:8000")
     String currencyExchangeUrl;
@@ -34,7 +37,7 @@ public class CurrencyCoversionController {
         uriVariables.put("from", from);
         uriVariables.put("to", to);
 
-        ResponseEntity<CurrencyConversion> responseEntity = new RestTemplate().getForEntity(currencyExchangeUrl + "/currency-exchange/from/{from}/to/{to}", CurrencyConversion.class, uriVariables);
+        ResponseEntity<CurrencyConversion> responseEntity = restTemplate.getForEntity(currencyExchangeUrl + "/currency-exchange/from/{from}/to/{to}", CurrencyConversion.class, uriVariables);
         CurrencyConversion currencyConversion = responseEntity.getBody();
 
         return new CurrencyConversion(currencyConversion.getId(), from, to, quantity, currencyConversion.getConversionMultiple(), quantity.multiply(currencyConversion.getConversionMultiple()), currencyConversion.getEnvironment());
